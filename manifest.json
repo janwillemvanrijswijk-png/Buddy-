@@ -1,7 +1,7 @@
 {
   "name": "Buddie",
   "short_name": "Buddie",
-  "description": "Buddie's schermvullende offline maatje",
+  "description": "Buddie als schermvullend digitaal gezicht",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
