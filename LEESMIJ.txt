@@ -1,0 +1,29 @@
+BUDDIE V1 – iPhone SE 2020
+
+Inhoud:
+- index.html: Buddie prototype
+- manifest.json: installatiegegevens voor beginscherm
+- sw.js: cache voor offline openen na eerste bezoek
+
+BELANGRIJK:
+1. Upload deze drie bestanden naar een HTTPS-hostingdienst (bijv. GitHub Pages).
+2. Open de HTTPS-link in Safari op de iPhone.
+3. Laat de pagina volledig laden terwijl je internet hebt.
+4. Kies Safari > Deel > Zet op beginscherm.
+5. Start Buddie vanaf het beginscherm. Open het daarna één keer online zodat de offline cache gevuld is.
+
+Wat werkt:
+- Robotgezichtje
+- Chatten via tekst
+- Eenvoudige offline antwoorden
+- Lokale gespreksgeschiedenis in browseropslag
+- Export van geheugen als JSON
+- Voorlezen via de beschikbare iOS-browserstem (afhankelijk van iOS-instellingen)
+
+Wat nog niet werkt:
+- GPT is nog niet gekoppeld.
+- Automatische spraakherkenning is nog niet toegevoegd.
+- Dit is een prototype, geen native iOS-app.
+
+GPT veilig toevoegen:
+Een API-sleutel mag NIET in index.html worden gezet. Daarvoor is een kleine beveiligde backend/proxy nodig. De iPhone stuurt dan het bericht naar die backend, die GPT aanroept.
