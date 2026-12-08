@@ -1,93 +1,42 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Buddie">
-  <link rel="manifest" href="manifest.json">
-  <title>Buddie</title>
-  <style>
-    :root{color-scheme:dark;--cyan:#79edcf;--blue:#55a9ff;--yellow:#ffd66b;--green:#55ee87;--red:#ff4b61;--ink:#edf7ff;--panel:rgba(8,17,30,.82)}
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{height:100%;margin:0;overflow:hidden;background:#07111f;color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    body:before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 50% 35%,rgba(86,160,188,.16),transparent 38%),linear-gradient(155deg,#091528,#03070d)}
-    .app{height:100dvh;padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-    header{height:38px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#abc0d3}.status{border:0;background:none;color:var(--cyan);font-size:11px;padding:8px}
-    .face{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
-    .head{
-      position:relative;width:min(94vw,520px);height:min(67vh,530px);max-height:100%;
-      border-radius:44% 44% 36% 36% / 34% 34% 58% 58%;
-      background:
-        linear-gradient(90deg,rgba(255,255,255,.12),transparent 11%,transparent 89%,rgba(0,0,0,.38)),
-        radial-gradient(circle at 50% 28%,#758c9f 0,#3f586c 42%,#1b3042 72%,#081421 100%);
-      border:1px solid rgba(195,224,231,.22);
-      box-shadow:inset 18px 5px 26px rgba(218,241,245,.12),inset -24px -16px 32px rgba(0,0,0,.48),0 18px 55px rgba(0,0,0,.6);
-      display:flex;flex-direction:column;align-items:center;
-    }
-    .head:before{content:"";position:absolute;inset:8% 22% 55%;border-radius:50%;background:linear-gradient(145deg,transparent,#c2d4da18 45%,transparent);filter:blur(2px)}
-    .temple{position:absolute;top:31%;width:8%;height:24%;background:linear-gradient(90deg,#24394a,#7b929e,#1d3040);opacity:.8}.temple.l{left:-1%;clip-path:polygon(100% 0,100% 100%,0 70%,0 20%)}.temple.r{right:-1%;clip-path:polygon(0 0,100% 20%,100% 70%,0 100%)}
-    .brow{position:absolute;top:23%;width:68%;height:7%;border-radius:50%;border-top:2px solid rgba(189,209,220,.25)}
-    .gem{position:absolute;top:11%;left:50%;width:30px;height:38px;transform:translateX(-50%) rotate(45deg);border-radius:9px 9px 18px 18px;background:linear-gradient(135deg,#ffe89a,#ffcf49 38%,#bd6f19);border:2px solid #fff0a6;box-shadow:0 0 18px rgba(255,211,76,.55);z-index:3}.gem:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff4b5;filter:blur(3px)}
-    .eyes{position:absolute;top:38%;left:50%;transform:translateX(-50%);width:70%;display:flex;justify-content:space-between}
-    .eye{position:relative;width:36%;height:38px;border:2px solid rgba(225,246,248,.18);border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse,#ecffff 0,#8deacb 8%,var(--face-color,#55ee87) 14%,rgba(18,67,62,.45) 30%,transparent 55%);box-shadow:0 0 16px var(--face-color,#55ee87),inset 0 0 12px var(--face-color,#55ee87);transition:background .25s,box-shadow .25s,transform .25s}.eye:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;background:#eaffff;box-shadow:0 0 8px #fff}
-    .nose{position:absolute;top:51%;left:50%;width:14%;height:17%;transform:translateX(-50%);clip-path:polygon(44% 0,58% 0,88% 100%,12% 100%);background:linear-gradient(90deg,#263d4c,#9bb0b7 48%,#314858);opacity:.72}
-    .mouth{position:absolute;top:69%;left:50%;width:26%;height:18px;transform:translateX(-50%);border-bottom:5px solid #263747;border-radius:0 0 30px 30px;transition:.12s}.mouth.talk{height:27px;border:4px solid #263747;border-radius:50%;background:linear-gradient(#384b5a,#101a24);box-shadow:0 0 12px var(--face-color,#ffd66b);animation:talk .18s infinite alternate}@keyframes talk{to{height:10px;border-radius:20px}}
-    .jaw{position:absolute;bottom:4%;width:62%;height:18%;border-bottom:1px solid rgba(187,209,215,.18);border-radius:50%}
-    .face.thinking{--face-color:var(--blue)}.face.speaking{--face-color:var(--yellow)}.face.listening{--face-color:var(--green)}.face.angry{--face-color:var(--red)}
-    .face.thinking .eye,.face.speaking .eye,.face.listening .eye,.face.angry .eye{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{filter:brightness(1.35);transform:scale(1.05)}}
-    .face.angry .brow{border-top:5px solid var(--red);transform:rotate(-4deg)}.face.angry .brow:after{content:"";position:absolute;right:-48%;top:-2px;width:100%;height:100%;border-top:5px solid var(--red);transform:rotate(8deg)}
-    .caption{position:absolute;z-index:4;left:50%;bottom:4%;transform:translateX(-50%);width:min(86%,520px);text-align:center;font-size:clamp(14px,4vw,20px);font-weight:650;text-shadow:0 2px 12px #000;background:linear-gradient(transparent,var(--panel));padding:12px 14px 8px;border-radius:16px}
-    .bottom{z-index:5}.quick{display:flex;gap:7px;overflow:auto;padding:3px 1px 7px}.chip{flex:0 0 auto;border:1px solid rgba(139,170,255,.24);background:rgba(22,45,69,.9);color:#dfeeff;border-radius:18px;padding:9px 12px;font-size:13px}
-    .chat{height:clamp(70px,14dvh,120px);overflow:auto;padding:3px 2px}.msg{max-width:88%;padding:7px 10px;margin:4px 0;border-radius:13px;font-size:13px;line-height:1.35}.me{background:#225b63;margin-left:auto}.buddie{background:rgba(29,48,73,.92)}
-    .composer{display:flex;gap:8px;padding-top:6px}.composer input{min-width:0;flex:1;border:1px solid rgba(139,170,255,.22);background:rgba(16,29,48,.96);color:white;border-radius:15px;padding:12px;font-size:16px}.composer button{border:0;border-radius:15px;background:#78dfd2;color:#092027;font-weight:800;padding:0 16px}
-    .settings{display:none;position:fixed;z-index:20;inset:0;background:rgba(2,6,11,.94);padding:calc(25px + env(safe-area-inset-top)) 18px}.settings.open{display:block}.settings h2{margin:0 0 18px}.field{margin:12px 0}.field label{display:block;color:#aab6cf;font-size:12px;margin-bottom:6px}.field select,.field input{width:100%;border:1px solid #314967;background:#14243a;color:white;border-radius:12px;padding:12px}.close{position:absolute;right:15px;top:calc(16px + env(safe-area-inset-top));border:1px solid #314967;background:#14243a;color:white;border-radius:50%;width:42px;height:42px;font-size:20px}.actions{display:flex;gap:8px}.actions button{flex:1;border:0;border-radius:12px;padding:12px;background:#1e3c55;color:white}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#03070d"><title>Buddie</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#03070d;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 43%,rgba(92,158,180,.18),transparent 38%),linear-gradient(155deg,#0a1726,#02050a)}
+.face{position:fixed;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate;--state:#55ee87}
+.skin{position:absolute;inset:-7%;background:radial-gradient(ellipse at 50% 47%,#aebcc3 0,#738895 18%,#405a6a 48%,#1a303e 73%,#081520 100%);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);filter:saturate(.82) contrast(1.08);box-shadow:inset 35px 0 70px rgba(232,246,247,.12),inset -50px -20px 90px rgba(0,0,0,.52)}
+.skin:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,rgba(210,232,233,.12) 50%,transparent 50.3%),linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08) 42%,transparent 44%)}
+.eyes{position:absolute;top:40%;left:50%;width:74%;height:11%;transform:translate(-50%,-50%);display:flex;justify-content:space-between}
+.eye{position:relative;width:43%;height:100%;border-radius:55% 55% 48% 48%;background:radial-gradient(ellipse at 50% 48%,#efffff 0 7%,var(--state) 10%,#9ad8c7 20%,#2c5362 42%,#101c26 66%,#050a0f 100%);border:1px solid rgba(203,239,239,.28);box-shadow:0 0 28px var(--state),inset 0 0 22px rgba(0,0,0,.72);transition:.3s}
+.eye:before{content:"";position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#05080b 0 32%,#10212a 36%,var(--state) 53%,rgba(255,255,255,.9) 57%,transparent 58%);box-shadow:0 0 12px var(--state)}
+.eye:after{content:"";position:absolute;left:22%;top:18%;width:11%;height:16%;border-radius:50%;background:white;filter:blur(.4px);opacity:.9}
+.nose{position:absolute;left:50%;top:45%;width:18%;height:27%;transform:translateX(-50%);clip-path:polygon(43% 0,57% 0,76% 75%,94% 100%,6% 100%,24% 75%);background:linear-gradient(90deg,#263e4c,#9eafb4 42%,#657a84 62%,#1a303d);filter:drop-shadow(0 5px 8px rgba(0,0,0,.65));opacity:.98}
+.nose:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:14%;border-radius:50%;background:linear-gradient(90deg,#1d3040,#8da2a8,#1a2b38)}
+.mouth{position:absolute;left:50%;top:76%;width:31%;height:3.8%;transform:translateX(-50%);border-radius:20% 20% 48% 48%;border-bottom:4px solid #263540;background:linear-gradient(180deg,#263640,#090d12);box-shadow:0 3px 12px rgba(0,0,0,.75);transition:.12s}
+.mouth.speaking{height:8%;border:3px solid #263540;border-radius:45%;background:linear-gradient(180deg,#42515a 0 20%,#10171d 21%,#030507 100%);box-shadow:0 0 22px var(--state);animation:talk .16s infinite alternate}@keyframes talk{to{height:3.2%;transform:translateX(-50%) scaleX(.88)}}
+.face.thinking{--state:#55a9ff}.face.speaking{--state:#ffd66b}.face.listening{--state:#55ee87}.face.angry{--state:#ff4b61}
+.face.thinking .eye,.face.speaking .eye,.face.listening .eye,.face.angry .eye{animation:pulse 1.1s ease-in-out infinite}@keyframes pulse{50%{filter:brightness(1.35);transform:scale(1.018)}}
+.face.angry .eye{border-radius:65% 65% 42% 42%;clip-path:polygon(0 16%,100% 0,100% 100%,0 100%)}
+.settings{display:none;position:fixed;z-index:20;inset:0;background:rgba(2,6,11,.94);padding:calc(24px + env(safe-area-inset-top)) 18px;color:white}.settings.open{display:block}.close{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:42px;height:42px;border:1px solid #314967;border-radius:50%;background:#14243a;color:white}.field{margin:12px 0}.field label{display:block;color:#aab6cf;font-size:12px;margin-bottom:6px}.field select,.field input{width:100%;border:1px solid #314967;background:#14243a;color:white;border-radius:12px;padding:12px}.actions{display:flex;gap:8px}.actions button{flex:1;border:0;border-radius:12px;padding:12px;background:#1e3c55;color:white}
+@media (orientation:landscape){.eyes{width:58%;top:39%}.nose{height:31%;width:12%}.mouth{top:73%;width:23%}}
+</style>
 </head>
 <body>
-  <main class="app">
-    <header><div class="brand">Buddie</div><button id="status" class="status">● Luisteren</button></header>
-    <section class="face listening" id="face">
-      <div class="head">
-        <div class="gem"></div><div class="brow"></div><div class="temple l"></div><div class="temple r"></div>
-        <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
-        <div class="nose"></div><div class="mouth" id="mouth"></div><div class="jaw"></div>
-        <div class="caption" id="caption">Hallo. Wat wil je weten?</div>
-      </div>
-    </section>
-    <section class="bottom">
-      <div class="quick"><button class="chip" data-msg="Vertel eens een grapje">Grapje</button><button class="chip" data-msg="Hoe gaat het vandaag?">Hoe gaat het?</button><button class="chip" data-msg="Dat vind ik niet prettig">Oneens</button></div>
-      <div class="chat" id="chat"></div>
-      <form class="composer" id="form"><input id="entry" autocomplete="off" placeholder="Praat met Buddie…"><button type="submit">Stuur</button></form>
-    </section>
-  </main>
-  <aside class="settings" id="settings">
-    <button class="close" id="closeSettings">×</button><h2>Stem</h2>
-    <div class="field"><label for="voice">Beschikbare stem</label><select id="voice"></select></div>
-    <div class="field"><label for="pitch">Diepte <span id="pitchValue">0.55</span></label><input id="pitch" type="range" min="0.35" max="1.2" value="0.55" step="0.05"></div>
-    <div class="field"><label for="rate">Snelheid <span id="rateValue">0.82</span></label><input id="rate" type="range" min="0.55" max="1.2" value="0.82" step="0.05"></div>
-    <div class="actions"><button id="testVoice">Teststem</button><button id="clear">Wis gesprekken</button></div>
-  </aside>
-  <script>
-    const KEY='buddie_face_v1';let messages=JSON.parse(localStorage.getItem(KEY)||'[]');let selectedVoice=localStorage.getItem('buddie_voice')||'';
-    const face=document.getElementById('face'),mouth=document.getElementById('mouth'),caption=document.getElementById('caption'),chat=document.getElementById('chat'),status=document.getElementById('status');
-    function save(){localStorage.setItem(KEY,JSON.stringify(messages));}
-    function add(text,who='buddie'){messages.push({text,who,at:new Date().toISOString()});save();render();}
-    function render(){chat.innerHTML='';messages.slice(-12).forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.who==='me'?'me':'buddie');d.textContent=m.text;chat.appendChild(d);});chat.scrollTop=chat.scrollHeight;}
-    function setState(state,label){face.className='face '+state;status.textContent='● '+label;}
-    function preferredVoice(){const voices=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang||''));return voices.find(v=>v.name===selectedVoice)||voices.find(v=>/xander|thomas|frank/i.test(v.name))||voices[0]||null;}
-    function say(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';u.voice=preferredVoice();u.pitch=Number(document.getElementById('pitch').value);u.rate=Number(document.getElementById('rate').value);u.onstart=()=>{setState('speaking','Spreken');mouth.classList.add('talk');};u.onend=u.onerror=()=>{mouth.classList.remove('talk');setState('listening','Luisteren');};speechSynthesis.speak(u);}
-    function offlineReply(q){const s=q.toLowerCase();if(/boos|niet mee eens|niet eens|vies|stom/.test(s))return 'Ik begrijp dat je het anders ziet. Laten we rustig bekijken wat er misgaat.';if(/grap|mop/.test(s))return 'Waarom kan een robot nooit verdwalen? Omdat hij altijd zijn datapad volgt.';if(/hoe gaat|hoe voel/.test(s))return 'Mijn gedachten zijn helder en mijn ogen staan klaar. Hoe gaat het met jou?';if(/wat weet|onthoud|geheugen/.test(s)){const mine=messages.filter(m=>m.who==='me').slice(-5).map(m=>m.text);return mine.length?'Ik weet nog: “'+mine.join('”, “')+'”.':'Ik heb nog niets opgeslagen.';}if(/naam/.test(s))return 'Ik heet Buddie.';if(/dag|hallo|hoi|hey/.test(s))return 'Hallo. Ik luister naar je.';if(/bedankt|dank je/.test(s))return 'Graag gedaan.';if(/verdriet|moeilijk|rot|saai/.test(s))return 'Dat klinkt zwaar. Vertel me rustig wat er aan de hand is.';return 'Vertel me er meer over. Ik luister.';}
-    function respond(q){add(q,'me');setState(/boos|niet mee eens|niet eens|vies|stom/.test(q.toLowerCase())?'angry':'thinking','Nadenken');caption.textContent='Even nadenken…';setTimeout(()=>{const answer=offlineReply(q);add(answer);caption.textContent=answer;if(/boos|niet mee eens|niet eens|vies|stom/.test(q.toLowerCase()))setState('angry','Boos / oneens');say(answer);},650);}
-    document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('entry'),q=input.value.trim();if(!q)return;input.value='';respond(q);});
-    document.querySelectorAll('[data-msg]').forEach(b=>b.addEventListener('click',()=>respond(b.dataset.msg)));
-    function loadVoices(){const select=document.getElementById('voice'),voices=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang||''));select.innerHTML='';if(!voices.length){const o=document.createElement('option');o.textContent='Geen Nederlandse stem gevonden';select.appendChild(o);return;}voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+(v.localService?' · geïnstalleerd':'');if(v.name===selectedVoice)o.selected=true;select.appendChild(o);});}
-    if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
-    document.getElementById('status').onclick=()=>document.getElementById('settings').classList.add('open');document.getElementById('closeSettings').onclick=()=>document.getElementById('settings').classList.remove('open');document.getElementById('voice').onchange=e=>{selectedVoice=e.target.value;localStorage.setItem('buddie_voice',selectedVoice);say('Zo klinkt mijn stem.');};document.getElementById('pitch').oninput=e=>document.getElementById('pitchValue').textContent=e.target.value;document.getElementById('rate').oninput=e=>document.getElementById('rateValue').textContent=e.target.value;document.getElementById('testVoice').onclick=()=>say('Hallo, ik ben Buddie. Mijn ogen zijn klaar om te luisteren.');document.getElementById('clear').onclick=()=>{if(confirm('Alle gesprekken wissen?')){messages=[];save();render();caption.textContent='Mijn geheugen is leeg.';}};
-    if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
-    render();
-  </script>
+<div class="face listening" id="face" aria-label="Buddie"><div class="skin"></div><div class="eyes"><div class="eye"></div><div class="eye"></div></div><div class="nose"></div><div class="mouth" id="mouth"></div></div>
+<aside class="settings" id="settings"><button class="close" id="close">×</button><h2>Stem</h2><div class="field"><label for="voice">Beschikbare stem</label><select id="voice"></select></div><div class="field"><label for="pitch">Diepte <span id="pitchValue">0.55</span></label><input id="pitch" type="range" min="0.35" max="1.2" value="0.55" step="0.05"></div><div class="field"><label for="rate">Snelheid <span id="rateValue">0.82</span></label><input id="rate" type="range" min="0.55" max="1.2" value="0.82" step="0.05"></div><div class="actions"><button id="test">Teststem</button><button id="clear">Wis gesprekken</button></div></aside>
+<script>
+const KEY='buddie_face_minimal_v1',face=document.getElementById('face'),mouth=document.getElementById('mouth'),settings=document.getElementById('settings');let selectedVoice=localStorage.getItem('buddie_voice')||'',messages=JSON.parse(localStorage.getItem(KEY)||'[]');
+function state(name){face.className='face '+name}
+function preferred(){const vs=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang||''));return vs.find(v=>v.name===selectedVoice)||vs.find(v=>/xander|thomas|frank/i.test(v.name))||vs[0]||null}
+function say(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';u.voice=preferred();u.pitch=Number(document.getElementById('pitch').value);u.rate=Number(document.getElementById('rate').value);u.onstart=()=>{state('speaking');mouth.classList.add('speaking')};u.onend=u.onerror=()=>{mouth.classList.remove('speaking');state('listening')};speechSynthesis.speak(u)}
+function reply(q){const s=q.toLowerCase();if(/boos|niet mee eens|niet eens|vies|stom/.test(s))return 'Ik begrijp dat je het anders ziet. Laten we er rustig naar kijken.';if(/grap|mop/.test(s))return 'Waarom kan een robot nooit verdwalen? Omdat hij altijd zijn datapad volgt.';if(/hoe gaat|hoe voel/.test(s))return 'Mijn gedachten zijn helder en ik ben er voor je.';if(/hallo|hoi|hey/.test(s))return 'Hallo. Ik luister naar je.';if(/bedankt|dank je/.test(s))return 'Graag gedaan.';if(/verdriet|moeilijk|rot|saai/.test(s))return 'Dat klinkt zwaar. Vertel me rustig wat er aan de hand is.';return 'Vertel me er meer over.'}
+function respond(q){messages.push({text:q,who:'me'});localStorage.setItem(KEY,JSON.stringify(messages));const angry=/boos|niet mee eens|niet eens|vies|stom/.test(q.toLowerCase());state(angry?'angry':'thinking');setTimeout(()=>{const answer=reply(q);messages.push({text:answer,who:'buddie'});localStorage.setItem(KEY,JSON.stringify(messages));if(angry)state('angry');say(answer)},650)}
+let pressTimer;document.body.addEventListener('pointerdown',()=>{pressTimer=setTimeout(()=>settings.classList.add('open'),900)});document.body.addEventListener('pointerup',()=>clearTimeout(pressTimer));document.body.addEventListener('pointercancel',()=>clearTimeout(pressTimer));document.getElementById('close').onclick=()=>settings.classList.remove('open');
+function loadVoices(){const select=document.getElementById('voice'),vs=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang||''));select.innerHTML='';if(!vs.length){select.innerHTML='<option>Geen Nederlandse stem gevonden</option>';return}vs.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+(v.localService?' · geïnstalleerd':'');if(v.name===selectedVoice)o.selected=true;select.appendChild(o)});if(!selectedVoice&&vs[0])select.value=vs[0].name}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices()}document.getElementById('voice').onchange=e=>{selectedVoice=e.target.value;localStorage.setItem('buddie_voice',selectedVoice);say('Dit is mijn stem.')};document.getElementById('pitch').oninput=e=>document.getElementById('pitchValue').textContent=e.target.value;document.getElementById('rate').oninput=e=>document.getElementById('rateValue').textContent=e.target.value;document.getElementById('test').onclick=()=>say('Hallo, ik ben Buddie.');document.getElementById('clear').onclick=()=>{if(confirm('Alle gesprekken wissen?'))localStorage.removeItem(KEY)};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script>
 </body>
 </html>
