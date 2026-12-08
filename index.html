@@ -1,117 +1,122 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111827">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Buddie">
-<link rel="manifest" href="manifest.json">
-<title>Buddie – jouw AI-maatje</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--ink:#f4f7ff;--muted:#aab6cf;--accent:#71e0d1;--accent2:#8ca8ff;--line:#2b3854}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#243557 0,#0b1020 48%);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:720px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{font-size:25px;margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:4px}
-.status{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:7px 10px;color:var(--accent)}
-.robot-card{background:linear-gradient(145deg,#192642,#111a2d);border:1px solid #344565;border-radius:26px;padding:22px 16px 18px;text-align:center;box-shadow:0 18px 45px #0005}
-.robot{width:180px;height:160px;margin:0 auto 8px;position:relative;display:flex;align-items:center;justify-content:center}
-.head{width:150px;height:126px;border-radius:42px;background:linear-gradient(145deg,#eaf5ff,#9db7d7);border:5px solid #6684aa;box-shadow:inset -8px -9px 0 #7896b8,0 12px 25px #0005;position:relative}
-.ear{position:absolute;width:18px;height:42px;background:#8ca8c8;border:4px solid #6684aa;top:43px;border-radius:10px}.ear.l{left:-15px}.ear.r{right:-15px}
-.antenna{position:absolute;width:7px;height:23px;background:#8ca8c8;top:-25px;left:67px;border-radius:8px}.antenna:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent);top:-11px;left:-5px;box-shadow:0 0 16px #71e0d1}
-.eye{position:absolute;width:27px;height:34px;background:#152947;border-radius:50%;top:38px;box-shadow:inset 4px 3px 0 #45688d}.eye:after{content:"";position:absolute;width:8px;height:8px;background:white;border-radius:50%;top:6px;left:6px}.eye.l{left:31px}.eye.r{right:31px}
-.mouth{position:absolute;width:35px;height:13px;border-bottom:5px solid #31516f;border-radius:0 0 25px 25px;left:52px;top:82px}
-.cheek{position:absolute;width:18px;height:9px;border-radius:50%;background:#ef9caa;top:79px;opacity:.8}.cheek.l{left:15px}.cheek.r{right:15px}
-.robot.talking .mouth{height:20px;border:4px solid #31516f;border-radius:50%;background:#31516f;top:78px;animation:talk .25s infinite alternate}
-@keyframes talk{to{transform:scaleY(.5)}}
-.robot.thinking .antenna:after{background:#ffcf70;box-shadow:0 0 18px #ffcf70}
-.greeting{font-size:19px;font-weight:650;margin:4px 0}.hint{font-size:13px;color:var(--muted)}
-.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.chip{border:1px solid #3b5277;background:#243553;color:#dce8ff;border-radius:18px;padding:8px 12px;font-size:13px}
-.chat{margin-top:16px;background:#10192b;border:1px solid var(--line);border-radius:22px;padding:12px;height:290px;overflow:auto}
-.msg{max-width:88%;padding:11px 13px;border-radius:16px;margin:8px 0;line-height:1.4;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.buddie{background:#202f4b;border:1px solid #34496c;border-bottom-left-radius:5px}
-.msg.me{background:#245d65;margin-left:auto;border-bottom-right-radius:5px}
-.time{font-size:10px;color:#aab6cf;margin-top:4px}
-.composer{display:flex;gap:8px;margin-top:10px}.composer input{min-width:0;flex:1;background:#151f34;border:1px solid #344565;color:white;border-radius:15px;padding:13px;font-size:16px;outline:none}.btn{border:0;border-radius:14px;background:var(--accent);color:#082522;font-weight:700;padding:0 15px;font-size:15px}.secondary{background:#273653;color:#e5edff;border:1px solid #3b5073;padding:11px 13px;border-radius:13px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.foot{color:#8291ad;font-size:11px;line-height:1.45;margin:14px 3px}
-details{margin-top:12px;background:#121c30;border:1px solid var(--line);border-radius:15px;padding:12px}summary{cursor:pointer;font-weight:650}details p{color:var(--muted);font-size:13px;line-height:1.5}
-@media(max-width:420px){.chat{height:255px}.robot{transform:scale(.92);height:145px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Buddie">
+  <link rel="manifest" href="manifest.json">
+  <title>Buddie</title>
+  <style>
+    :root{color-scheme:dark;--ink:#eef7ff;--muted:#9db2c8;--cyan:#78dfd2}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;margin:0;overflow:hidden;background:#07111f;color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body:before{content:"";position:fixed;inset:-25%;background:radial-gradient(circle at 50% 44%,rgba(74,132,174,.24),transparent 30%),radial-gradient(circle at 50% 110%,#18395a 0,transparent 42%),linear-gradient(155deg,#08111f,#03070d);animation:breathe 8s ease-in-out infinite}
+    @keyframes breathe{50%{transform:scale(1.08);filter:brightness(1.12)}}
+    .app{position:relative;height:100dvh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:grid;grid-template-rows:auto minmax(90px,1fr) auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 4px}.brand{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}.status{font-size:11px;color:var(--cyan)}
+    .core-area{display:flex;align-items:center;justify-content:center;min-height:0}.core{width:min(56vw,260px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 42% 35%,#b9e9e0 0,#62bcb8 13%,#2f6779 37%,#10283d 68%,#09131f 100%);box-shadow:0 0 50px rgba(101,222,211,.24),inset -18px -20px 35px rgba(0,0,0,.48),inset 12px 8px 28px rgba(210,255,248,.18);transition:.35s ease}
+    .core:before,.core:after{content:"";position:absolute;inset:-9%;border:1px solid rgba(146,225,216,.13);border-radius:50%;animation:ring 4s ease-in-out infinite}.core:after{inset:-19%;animation-delay:-2s}@keyframes ring{50%{transform:scale(.94);opacity:.35}}
+    .core.listening{box-shadow:0 0 75px rgba(120,223,210,.5)}.core.thinking{animation:thinking 1s ease-in-out infinite}@keyframes thinking{50%{filter:hue-rotate(25deg) brightness(1.25);transform:scale(.96)}}.core.speaking:after{border-color:rgba(139,170,255,.7);border-width:3px;animation:speak .7s ease-in-out infinite}@keyframes speak{50%{transform:scale(1.12);opacity:.25}}
+    .prompt{text-align:center;max-width:75%;text-shadow:0 2px 12px #000;font-size:clamp(17px,4.5vw,23px);font-weight:650;padding:16px}
+    .bottom{z-index:3;background:linear-gradient(180deg,transparent 0,rgba(3,8,15,.82) 18%,rgba(3,8,15,.97) 100%);padding:8px 0 0}.quick{display:flex;gap:7px;overflow:auto;padding:4px 1px 8px}.chip{flex:0 0 auto;border:1px solid rgba(139,170,255,.24);background:rgba(22,45,69,.78);color:#dfeeff;border-radius:18px;padding:9px 12px;font-size:13px}
+    .chat{height:clamp(105px,21dvh,210px);overflow:auto;padding:5px 2px 8px}.msg{max-width:88%;padding:9px 12px;margin:5px 0;border-radius:15px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.me{background:#225b63;margin-left:auto;border-bottom-right-radius:4px}.buddie{background:rgba(29,48,73,.92);border:1px solid rgba(139,170,255,.15);border-bottom-left-radius:4px}
+    .composer{display:flex;gap:8px;padding-top:7px}.composer input{min-width:0;flex:1;border:1px solid rgba(139,170,255,.22);background:rgba(16,29,48,.95);color:white;border-radius:16px;padding:13px;font-size:16px;outline:none}.composer button{border:0;border-radius:16px;background:#78dfd2;color:#092027;font-weight:800;padding:0 17px}
+    .settings{display:none;position:fixed;z-index:10;inset:0;background:rgba(2,6,11,.92);padding:calc(25px + env(safe-area-inset-top)) 18px}.settings.open{display:block}.settings h2{margin:0 0 18px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field select,.field input{width:100%;border:1px solid #314967;background:#14243a;color:white;border-radius:12px;padding:12px}.close{position:absolute;right:15px;top:calc(16px + env(safe-area-inset-top));border:1px solid #314967;background:#14243a;color:white;border-radius:50%;width:42px;height:42px;font-size:20px}.action-row{display:flex;gap:8px;margin-top:14px}.action-row button{flex:1;border:0;border-radius:12px;padding:12px;background:#1e3c55;color:white}
+  </style>
 </head>
 <body>
-<main>
-<header><div><h1>🤖 Buddie</h1><div class="sub">Jouw kleine digitale maatje</div></div><div class="status" id="status">● Offline-modus</div></header>
-<section class="robot-card">
-  <div class="robot" id="robot"><div class="head"><div class="antenna"></div><div class="ear l"></div><div class="ear r"></div><div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div><div class="mouth"></div></div></div>
-  <div class="greeting" id="greeting">Hoi! Ik ben Buddie 👋</div>
-  <div class="hint" id="hint">Ik ben er. Zullen we praten?</div>
-  <div class="quick">
-    <button class="chip" data-msg="Vertel eens een grapje">Vertel een grapje</button>
-    <button class="chip" data-msg="Hoe voel je je vandaag?">Hoe gaat het?</button>
-    <button class="chip" data-msg="Wat weet je nog over ons?">Wat weet je nog?</button>
-  </div>
-</section>
-<section class="chat" id="chat" aria-live="polite">
-  <div class="msg buddie">Hoi! Ik ben Buddie. 😊 Ik kan alvast eenvoudige gesprekken voeren en onthouden wat we in deze browser opslaan. Als je internet hebt, kunnen we later GPT toevoegen.</div>
-</section>
-<form class="composer" id="form"><input id="entry" autocomplete="off" placeholder="Typ iets tegen Buddie…" aria-label="Bericht"><button class="btn" type="submit">Stuur</button></form>
-<div class="tools">
-  <button class="secondary" id="speakToggle">🔊 Stem: aan</button>
-  <button class="secondary" id="export">Bewaar geheugen</button>
-  <button class="secondary" id="clear">Wis gesprekken</button>
-</div>
-<details><summary>Over Buddies geheugen</summary>
-<p>Buddie bewaart gesprekken lokaal in de browseropslag van deze iPhone. Gebruik ‘Bewaar geheugen’ om een JSON-kopie te downloaden. Wis gesprekken verwijdert de lokale gespreksgeschiedenis. Bewaar geen wachtwoorden of zeer gevoelige gegevens.</p>
-<p>Deze versie werkt zonder internet voor eenvoudige antwoorden. GPT is nog niet aangesloten: daarvoor is een veilige tussenserver nodig. Zet nooit een geheime API-sleutel in deze webpagina.</p></details>
-<p class="foot">Versie 1.0 · Eerste prototype. Voor blijvende offline toegang: publiceer deze map op een HTTPS-webadres en voeg Buddie daarna via Safari toe aan je beginscherm.</p>
-</main>
-<script>
-const KEY='buddie_messages_v1', NAME='buddie_profile_v1';
-let messages=JSON.parse(localStorage.getItem(KEY)||'[]');
-let speak=true;
-const chat=document.getElementById('chat'), robot=document.getElementById('robot'), hint=document.getElementById('hint');
-function save(){localStorage.setItem(KEY,JSON.stringify(messages));}
-function add(text,who='buddie'){
-  const item={text,who,at:new Date().toISOString()};messages.push(item);save();render();
-}
-function render(){
-  chat.innerHTML='';
-  if(!messages.length){chat.innerHTML='<div class="msg buddie">Ik ben er weer! Waar zullen we het over hebben?</div>';return;}
-  messages.slice(-80).forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.who==='me'?'me':'buddie');d.textContent=m.text;chat.appendChild(d);});
-  chat.scrollTop=chat.scrollHeight;
-}
-function say(text){
-  if(!speak||!('speechSynthesis' in window))return;
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';u.rate=1.02;
-  u.onstart=()=>robot.classList.add('talking');u.onend=()=>robot.classList.remove('talking');speechSynthesis.speak(u);
-}
-function offlineReply(q){
- const s=q.toLowerCase();
- if(/grap|mop/.test(s))return 'Waarom kan een robot nooit verdwalen? Omdat hij altijd zijn datapad volgt! 🤖';
- if(/hoe gaat|hoe voel/.test(s))return 'Met mij gaat het goed! Mijn antenne staat vandaag helemaal recht. En hoe is het met jou?';
- if(/wat weet|onthoud|geheugen/.test(s)){
-   const mine=messages.filter(m=>m.who==='me').slice(-5).map(m=>m.text);
-   return mine.length?'Ik kan in deze versie je laatste berichten terugvinden. Je zei bijvoorbeeld: “'+mine.join('”, “')+'”. Mijn geheugen is nog eenvoudig, maar we kunnen het uitbreiden.':'We hebben nog niet veel opgeslagen. Vertel me iets over jezelf, dan verschijnt het in onze gespreksgeschiedenis.';
- }
- if(/naam/.test(s))return 'Ik heet Buddie! Jouw digitale maatje. 😊';
- if(/wie ben jij|vertel over jezelf/.test(s))return 'Ik ben Buddie: nieuwsgierig, vriendelijk en soms een beetje ondeugend. Ik leer je beter kennen door onze gesprekken die op deze iPhone worden bewaard.';
- if(/dag|hallo|hoi|hey/.test(s))return 'Hoi! Leuk dat je er bent. Waar heb je zin in: kletsen, een grapje of iets nieuws ontdekken?';
- if(/bedankt|dank je/.test(s))return 'Graag gedaan! Daar zijn maatjes voor. 😊';
- if(/saai|verdriet|rot|moeilijk/.test(s))return 'Dat klinkt niet fijn. Ik ben er om even met je mee te denken. Wil je vertellen wat er aan de hand is?';
- if(/offline|internet/.test(s))return 'Ik werk nu in mijn eenvoudige offline-modus. Voor uitgebreidere antwoorden hebben we straks internet en een veilige GPT-verbinding nodig.';
- return 'Dat vind ik interessant. In mijn offline versie kan ik nog niet op alles een slim antwoord geven. Vertel me er wat meer over, of probeer: “vertel een grapje”, “hoe gaat het?” of “wat weet je nog?”';
-}
-function respond(q){
- add(q,'me');robot.classList.add('thinking');hint.textContent='Buddie denkt even na…';
- setTimeout(()=>{const a=offlineReply(q);robot.classList.remove('thinking');hint.textContent='Ik luister naar je.';add(a);say(a);},450);
-}
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('entry');const q=input.value.trim();if(!q)return;input.value='';respond(q);});
-document.querySelectorAll('[data-msg]').forEach(b=>b.addEventListener('click',()=>respond(b.dataset.msg)));
-document.getElementById('speakToggle').onclick=()=>{speak=!speak;document.getElementById('speakToggle').textContent=speak?'🔊 Stem: aan':'🔇 Stem: uit';if(!speak&&'speechSynthesis'in window)speechSynthesis.cancel();};
-document.getElementById('clear').onclick=()=>{if(confirm('Weet je zeker dat je alle gesprekken op deze iPhone wilt wissen?')){messages=[];save();render();}};
-document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Buddie',version:1,exported:new Date().toISOString(),messages},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='buddie-geheugen.json';a.click();URL.revokeObjectURL(a.href);};
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>{document.getElementById('status').textContent='● Offline klaar';}).catch(()=>{}));
-render();
-</script>
-</body></html>
+  <main class="app">
+    <header><div class="brand">Buddie</div><button id="status" class="status" style="border:0;background:none;padding:8px">● Offline</button></header>
+    <section class="core-area"><div class="core" id="core"><div class="prompt" id="prompt">Hoi. Ik ben er.</div></div></section>
+    <section class="bottom">
+      <div class="quick"><button class="chip" data-msg="Vertel eens een grapje">Grapje</button><button class="chip" data-msg="Hoe gaat het vandaag?">Hoe gaat het?</button><button class="chip" data-msg="Wat weet je nog over ons?">Ons geheugen</button></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="composer" id="form"><input id="entry" autocomplete="off" placeholder="Praat met Buddie…" aria-label="Bericht"><button type="submit">Stuur</button></form>
+    </section>
+  </main>
+  <aside class="settings" id="settings">
+    <button class="close" id="closeSettings" aria-label="Sluiten">×</button><h2>Stem</h2>
+    <div class="field"><label for="voice">Beschikbare stem</label><select id="voice"></select></div>
+    <div class="field"><label for="pitch">Diepte: <span id="pitchValue">0.55</span></label><input id="pitch" type="range" min="0.35" max="1.2" value="0.55" step="0.05"></div>
+    <div class="field"><label for="rate">Snelheid: <span id="rateValue">0.82</span></label><input id="rate" type="range" min="0.55" max="1.2" value="0.82" step="0.05"></div>
+    <div class="action-row"><button id="testVoice">Teststem</button><button id="clear">Wis gesprekken</button></div>
+  </aside>
+  <script>
+    const KEY='buddie_fullscreen_v1';
+    let messages=JSON.parse(localStorage.getItem(KEY)||'[]');
+    let selectedVoice=localStorage.getItem('buddie_voice')||'';
+    const chat=document.getElementById('chat'),core=document.getElementById('core'),prompt=document.getElementById('prompt');
+
+    function save(){localStorage.setItem(KEY,JSON.stringify(messages));}
+    function add(text,who='buddie'){messages.push({text,who,at:new Date().toISOString()});save();render();}
+    function render(){
+      chat.innerHTML='';
+      if(!messages.length){chat.innerHTML='<div class="msg buddie">Waar zullen we het over hebben?</div>';return;}
+      messages.slice(-30).forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.who==='me'?'me':'buddie');d.textContent=m.text;chat.appendChild(d);});
+      chat.scrollTop=chat.scrollHeight;
+    }
+
+    function preferredVoice(){
+      const voices=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang||''));
+      return voices.find(v=>v.name===selectedVoice)||voices.find(v=>/xander|thomas|frank/i.test(v.name))||voices.find(v=>/male|man/i.test(v.name))||voices[0]||null;
+    }
+
+    function say(text){
+      if(!('speechSynthesis' in window))return;
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='nl-NL';u.voice=preferredVoice();
+      u.pitch=Number(document.getElementById('pitch').value);
+      u.rate=Number(document.getElementById('rate').value);
+      u.onstart=()=>core.classList.add('speaking');
+      u.onend=u.onerror=()=>core.classList.remove('speaking');
+      speechSynthesis.speak(u);
+    }
+
+    function offlineReply(q){
+      const s=q.toLowerCase();
+      if(/grap|mop/.test(s))return 'Waarom kan een robot nooit verdwalen? Omdat hij altijd zijn datapad volgt.';
+      if(/hoe gaat|hoe voel/.test(s))return 'Mijn scherm is helder en ik ben klaar om te praten. Hoe gaat het met jou?';
+      if(/wat weet|onthoud|geheugen/.test(s)){const mine=messages.filter(m=>m.who==='me').slice(-5).map(m=>m.text);return mine.length?'Ik onthoud je laatste woorden: “'+mine.join('”, “')+'”.':'Ik heb nog niets opgeslagen. Vertel me iets over jezelf.';}
+      if(/naam/.test(s))return 'Ik heet Buddie. Jouw digitale maatje.';
+      if(/wie ben jij|vertel over jezelf/.test(s))return 'Ik ben Buddie, een digitale maat die graag luistert en helpt gesprekken te voeren.';
+      if(/dag|hallo|hoi|hey/.test(s))return 'Hallo. Leuk dat je er bent.';
+      if(/bedankt|dank je/.test(s))return 'Graag gedaan.';
+      if(/verdriet|moeilijk|rot|saai/.test(s))return 'Dat klinkt zwaar. Vertel me rustig wat er aan de hand is.';
+      if(/offline|internet/.test(s))return 'Ik kan eenvoudige antwoorden geven zonder internet. Voor een groter taalmodel heb ik later een beveiligde online verbinding nodig.';
+      return 'Vertel me er meer over. In deze offline versie kan ik nog niet op alles een uitgebreid antwoord geven.';
+    }
+
+    function respond(q){
+      add(q,'me');core.classList.add('thinking');prompt.textContent='Even nadenken…';
+      setTimeout(()=>{const answer=offlineReply(q);core.classList.remove('thinking');core.classList.add('listening');prompt.textContent=answer;setTimeout(()=>core.classList.remove('listening'),900);add(answer);say(answer);},450);
+    }
+
+    document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('entry');const q=input.value.trim();if(!q)return;input.value='';respond(q);});
+    document.querySelectorAll('[data-msg]').forEach(b=>b.addEventListener('click',()=>respond(b.dataset.msg)));
+
+    function loadVoices(){
+      const select=document.getElementById('voice'),voices=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang||''));
+      select.innerHTML='';
+      if(!voices.length){const o=document.createElement('option');o.textContent='Geen Nederlandse stem gevonden';o.value='';select.appendChild(o);return;}
+      voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+(v.localService?' · geïnstalleerd':'');if(v.name===selectedVoice)o.selected=true;select.appendChild(o);});
+      if(!selectedVoice){const preferred=preferredVoice();if(preferred)select.value=preferred.name;}
+    }
+
+    if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
+    document.getElementById('status').onclick=()=>document.getElementById('settings').classList.add('open');
+    document.getElementById('closeSettings').onclick=()=>document.getElementById('settings').classList.remove('open');
+    document.getElementById('voice').onchange=e=>{selectedVoice=e.target.value;localStorage.setItem('buddie_voice',selectedVoice);say('Hoi, zo klinkt mijn stem nu.');};
+    document.getElementById('pitch').oninput=e=>document.getElementById('pitchValue').textContent=e.target.value;
+    document.getElementById('rate').oninput=e=>document.getElementById('rateValue').textContent=e.target.value;
+    document.getElementById('testVoice').onclick=()=>say('Hallo, ik ben Buddie. Dit is mijn diepe stem.');
+    document.getElementById('clear').onclick=()=>{if(confirm('Alle gesprekken wissen?')){messages=[];save();render();prompt.textContent='Mijn geheugen is leeg.';}};
+
+    if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+    render();
+  </script>
+</body>
+</html>
