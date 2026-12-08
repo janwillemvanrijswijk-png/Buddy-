@@ -1,11 +1,11 @@
 {
   "name": "Buddie",
   "short_name": "Buddie",
-  "description": "Buddie als schermvullend digitaal gezicht",
+  "description": "Buddie als gedetailleerd digitaal gezicht",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#03070d",
+  "theme_color": "#03070d",
   "lang": "nl"
 }
